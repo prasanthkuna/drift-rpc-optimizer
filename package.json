@@ -1,0 +1,22 @@
+{
+  "name": "drift-rpc-optimizer",
+  "version": "1.0.0",
+  "description": "Benchmarking tool for Drift RPC optimization using dataSlice",
+  "module": "src/benchmark.ts",
+  "scripts": {
+    "benchmark": "bun run src/benchmark.ts",
+    "benchmark:slices": "bun run src/benchmark-slices.ts",
+    "benchmark:deserialize": "bun run src/benchmark-deserialize.ts",
+    "heavy": "bun run src/heavy-client.ts",
+    "lean": "bun run src/lean-client.ts"
+  },
+  "keywords": ["solana", "drift", "rpc", "optimization", "benchmark"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@solana/web3.js": "^1.95.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0"
+  }
+}
