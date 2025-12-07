@@ -6,20 +6,15 @@
 
 Drift keeper bots download **2KB of useless data** on every poll cycle.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│              Drift UserAccount (4,376 bytes)                     │
-├─────────────────┬─────────────────┬─────────────────────────────┤
-│   Header (96B)  │ Positions (1.2KB) │   Orders (2KB)            │
-│   ✅ NEEDED     │   ✅ NEEDED       │   ❌ NOT NEEDED           │
-└─────────────────┴─────────────────┴─────────────────────────────┘
-```
+![Memory Layout](assets/memory_layout.png)
 
 The `orders[32]` array is **47% of the payload** but is only needed when *executing* a liquidation—not when *detecting* one.
 
 ## The Fix
 
 One parameter. Five lines.
+
+![Code Diff](assets/code_diff.png)
 
 ```diff
   connection.getProgramAccounts(DRIFT_PROGRAM_ID, {
@@ -31,6 +26,8 @@ One parameter. Five lines.
 ## Proof (Mainnet Benchmark)
 
 Tested against **199,883 Drift UserAccounts** on Solana Mainnet:
+
+![Benchmark Results](assets/benchmark_comparison.png)
 
 | Metric | Before | After | Delta |
 |--------|--------|-------|-------|
